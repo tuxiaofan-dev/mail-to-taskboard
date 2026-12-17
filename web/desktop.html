@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · %%site%%</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 0;background:radial-gradient(ellipse at 18% 0%,#dff2ee,transparent 65%),#f3f6f8;color:#143246;font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(412px,100%);text-align:center;padding:32px 0 22px;background:#fff;border-radius:22px;box-shadow:0 12px 55px #14324610,0 1px 4px #1432460a}
+header{display:flex;align-items:center;justify-content:center;gap:15px}
+img{display:block;width:124px;height:auto}
+h1{font-size:17px;line-height:24px;border-left:1px solid #dae2e5;margin:0;padding-left:15px;font-weight:600}
+#status{color:#116f62;margin:22px 14px 0;font-size:14px;background:#edf8f5;border-radius:9px;padding:9px 6px}
+#panel{width:320px;max-width:100%;margin:auto;min-height:380px;display:grid;place-items:center}
+#panel[hidden]{display:none}
+iframe{border:none;display:block;max-width:100%}
+footer{margin:0 20px;border-top:1px solid #edf0f2;padding-top:15px;color:#627782;font-size:13px}
+a{color:#087468;text-underline-offset:3px}
+@media(max-width:410px){main{border-radius:0}header{gap:10px}h1{font-size:16px;padding-left:10px}img{width:112px}}
+@media(max-height:650px){body{padding:6px 0}main{padding:18px 0 12px}#status{margin-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><img src="%%root%%auth/mark.svg" alt="工作看板"><h1>%%site%%</h1></header>
+<p id="status" role="status">正在检查本机企微，如有提示请允许访问本地网络。</p>
+<div id="panel"></div>
+<footer><span id="help">无法快速登录？</span> <a id="fallback" href="%%fallback%%">打开企微登录页</a></footer>
+<noscript><style>#panel,#status,#help{display:none}footer{margin-top:20px}</style></noscript>
+</main>
+<script nonce="%%nonce%%" src="%%root%%auth/wecom.js"></script>
+<script nonce="%%nonce%%">
+'use strict';
+const params=%%params%%;
+const statusLine=document.querySelector('#status');
+const panel=document.querySelector('#panel');
+const help=document.querySelector('#help');
+const fallback=document.querySelector('#fallback');
+let finished=false;
+const slow=setTimeout(()=>{
+  statusLine.textContent='电脑端已登录企微？请允许浏览器访问本地网络。';
+},6000);
+const expire=setTimeout(()=>{
+  if(finished)return;
+  finished=true;
+  panel.hidden=true;
+  statusLine.textContent='本次登录已超时，请刷新后重试。';
+  help.textContent='';
+  fallback.href=location.href;
+  fallback.textContent='刷新登录页';
+},295000);
+function failed(){
+  if(finished)return;
+  clearTimeout(slow);
+  panel.hidden=true;
+  statusLine.textContent='暂时无法加载快速登录，请使用下方入口。';
+  help.textContent='';
+}
+try{
+  const login=ww.createWWLoginPanel({
+    el:panel,params:{...params,redirect_type:'callback',panel_size:'small',lang:'zh',color_scheme:'light'},
+    onCheckWeComLogin({isWeComLogin}){
+      if(finished)return;
+      clearTimeout(slow);
+      panel.hidden=false;
+      statusLine.textContent=isWeComLogin?'已识别电脑端企业微信，请在下方确认登录，无需扫码。':'请用企业微信扫码登录。';
+      help.textContent=isWeComLogin?'需要其他登录方式？':'已登录电脑端？请检查本地网络权限。';
+    },
+    onLoginSuccess({code}){
+      if(finished)return;
+      if(typeof code!=='string'||!code)return failed();
+      finished=true;
+      clearTimeout(slow);
+      clearTimeout(expire);
+      statusLine.textContent='正在验证企业身份…';
+      const url=new URL(params.redirect_uri);
+      url.searchParams.set('state',params.state);
+      url.searchParams.set('code',code);
+      url.hash=location.hash;
+      location.replace(url);
+    },
+    onLoginFail:failed
+  });
+  login.el.title='企业微信登录';
+}catch{failed()}
+</script>
+</body>
+</html>

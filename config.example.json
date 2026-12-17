@@ -1,0 +1,41 @@
+{
+  "site": {
+    "name": "星屿工作室",
+    "origin": "https://board.example.org",
+    "basePath": "/board/",
+    "port": 8787,
+    "sessionMinutes": 120,
+    "utcOffsetMinutes": 480,
+    "areas": ["展览", "教育", "社区", "设施"]
+  },
+  "dataDir": ".runtime/live",
+  "runtimeDir": ".runtime/transient",
+  "mail": {
+    "host": "imap.example.org",
+    "port": 993,
+    "folder": "INBOX",
+    "account": "plans@example.org",
+    "intervalSeconds": 300,
+    "maxMessageBytes": 4194304,
+    "maxTextChars": 18000,
+    "extraSubjects": ["开馆安排"]
+  },
+  "ai": {
+    "endpoint": "https://model.example.org/v1/chat/completions",
+    "model": "",
+    "approved": false,
+    "timeoutSeconds": 120,
+    "maxAttempts": 3
+  },
+  "wecom": {
+    "corp": "",
+    "agent": "",
+    "appName": "工作看板",
+    "ownerIds": []
+  },
+  "teams": [
+    {"group": "策展组", "leader": "星遥", "email": "exhibits@example.org", "userIds": [], "aliases": {}},
+    {"group": "科普组", "leader": "云栖", "email": "outreach@example.org", "userIds": [], "aliases": {}},
+    {"group": "场务组", "leader": "南辰", "email": "venue@example.org", "userIds": [], "aliases": {}}
+  ]
+}

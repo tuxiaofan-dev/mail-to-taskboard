@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="52" viewBox="0 0 220 52">
+  <rect width="52" height="52" rx="14" fill="#08786b"/>
+  <path d="M10 15h32v22H10zM10 15l16 12 16-12" fill="none" stroke="white" stroke-linejoin="round" stroke-width="3"/>
+  <circle cx="38" cy="36" r="11" fill="#c8f4b2"/>
+  <path d="m33 36 4 4 6-8" fill="none" stroke="#075948" stroke-linecap="round" stroke-width="3"/>
+  <text x="63" y="34" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#143b43">Taskboard</text>
+</svg>

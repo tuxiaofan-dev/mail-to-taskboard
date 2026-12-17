@@ -1,0 +1,16 @@
+{
+  "name": "mail-to-taskboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn daily team emails into personal task cards and a shared work dashboard.",
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "start": "python3 app.py demo",
+    "test": "node --test tests/web/*.cjs && python3 -B -m unittest discover -s tests/python",
+    "web": "python3 app.py web",
+    "collect": "python3 app.py collect",
+    "publish-board": "python3 app.py publish"
+  },
+  "dependencies": {"@wecom/jssdk": "2.4.4"}
+}

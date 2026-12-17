@@ -1,0 +1,138 @@
+.leadTag {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 5px;
+  background: #d9f0ea;
+  color: #09685e;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0;
+  font-weight: 600;
+  padding: 0 7px;
+  margin-left: 7px;
+  white-space: nowrap;
+}
+.leadBy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #09685e;
+  white-space: nowrap;
+}
+.grouphead .leadBy,
+.person-head .leadTag,
+.grouphead .leadTag {
+  color: #aaf2df;
+  background: #235364;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 14px;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.grouphead .leadBy {
+  margin-left: 10px;
+}
+.unit h3 {
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: #3e5866;
+  font-size: 14px;
+}
+.unit h3:after {
+  display: none;
+}
+.unit .leadBy:before {
+  content: '';
+  height: 6px;
+  width: 6px;
+  background: #269585;
+  border-radius: 50%;
+}
+.unit .names .isLead,
+.directory .unit .names a.isLead {
+  border: 1px solid #73b8ae;
+}
+.directory .unit .names button.isLead[aria-pressed='true'] {
+  background: #09685e;
+}
+.source .sender {
+  color: #0a6c60;
+  font-weight: 600;
+}
+#all .source {
+  grid-template-columns: 110px 1fr 1.25fr;
+}
+#all .row .leadTag {
+  margin: 0 0 0 5px;
+}
+#all .by small {
+  display: block;
+  font-size: 12px;
+}
+@media (max-width: 780px) {
+  .directory .unit {
+    display: block;
+    margin-top: 12px;
+  }
+  .directory .unit h3 {
+    display: flex;
+    width: 100%;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+  .directory .unit:first-child {
+    margin-top: 5px;
+  }
+  .directory .unit .names {
+    gap: 5px;
+  }
+  .unit .leadBy {
+    font-size: 13px;
+  }
+  #all .source {
+    grid-template-columns: 1fr;
+  }
+  #all .source .sender {
+    display: inline;
+    margin-left: 10px;
+  }
+  .grouphead .leadBy {
+    font-size: 13px;
+    padding: 3px 6px;
+    margin-left: 6px;
+  }
+  .member h2 {
+    font-size: 17px;
+  }
+  .member .line h2 small {
+    display: block;
+    margin: 2px 0 0;
+  }
+  .person-head .leadTag {
+    font-size: 13px;
+  }
+}
+@media (max-width: 370px) {
+  .grouphead .leadBy {
+    display: table;
+    margin: 4px 0;
+  }
+  .grouphead h1 {
+    font-size: 20px;
+  }
+  .member .line {
+    gap: 5px;
+  }
+  .member .jump {
+    padding: 4px 7px;
+  }
+  .leadTag {
+    font-size: 11px;
+    padding: 0 4px;
+    margin-left: 4px;
+  }
+}

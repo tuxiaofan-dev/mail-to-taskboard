@@ -1,0 +1,312 @@
+#sources {
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+.source {
+  display: grid;
+  grid-template-columns: 90px 1fr 1.3fr;
+  gap: 15px;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 15px 18px;
+  align-items: center;
+}
+.source .sender {
+  display: block;
+  font-size: 12px;
+}
+.source .topic {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+.source .topic:hover {
+  color: var(--sea);
+  text-decoration: underline;
+}
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.members a,
+.jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  text-decoration: none;
+  color: #08665e;
+  background: #e6f4f1;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.members a:hover,
+.jump:hover {
+  background: #106f67;
+  color: white;
+}
+#mailroom {
+  margin-top: 5px;
+}
+.teamnav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  padding: 0;
+  margin-bottom: 16px;
+  gap: 7px;
+}
+.teamnav a {
+  text-decoration: none;
+  padding: 8px 14px;
+  background: white;
+  border-radius: 9px;
+  border: 1px solid #d7e5e6;
+  font-size: 14px;
+}
+.teamnav a:hover,
+.teamnav a[aria-current='page'] {
+  background: #0b7067;
+  border-color: #0b7067;
+  color: white;
+}
+.grouphead {
+  background: #12374a;
+  border-radius: 16px;
+  padding: 22px 26px;
+  color: white;
+}
+.grouphead h1 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+.grouphead p {
+  color: #d3e7ec;
+  font-size: 14px;
+}
+.grouphead .members {
+  margin-top: 15px;
+}
+.grouphead a {
+  background: #215065;
+  color: #e9fffd;
+  border: 1px solid #497485;
+  min-height: 40px;
+}
+.grouphead a:hover {
+  background: #d8eee9;
+  color: #0d4952;
+}
+.teamcards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 16px 0;
+}
+.member {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 20px 22px;
+  scroll-margin-top: 12px;
+}
+.member h2 {
+  font-size: 20px;
+}
+.member ol {
+  padding-left: 22px;
+  margin: 13px 0 0;
+}
+.member li + li {
+  margin-top: 6px;
+}
+.member li::marker {
+  font-size: 14px;
+  color: var(--sea);
+  font-weight: 600;
+}
+.member .line {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 12px;
+}
+.member .line small {
+  display: inline-block;
+  margin-left: 8px;
+  font-weight: 500;
+}
+.member:target {
+  outline: 2px solid var(--sea);
+}
+#mailroom footer {
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+.member .jump {
+  font-size: 13px;
+}
+.source .members a {
+  font-size: 14px;
+}
+.source .members a.off {
+  background: #fff1df;
+  color: #8d460d;
+}
+.rosterTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+}
+.rosterTitle h2 {
+  font-size: 17px;
+}
+.returnList {
+  display: none;
+}
+@media (max-width: 780px) {
+  .directory {
+    display: block;
+    margin-bottom: 14px;
+    padding: 12px;
+  }
+  .unit {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .unit h3 {
+    font-size: 12px;
+    width: 61px;
+    flex: none;
+    margin: 0;
+    display: block;
+    line-height: 1.4;
+  }
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    flex: 1;
+  }
+  .names button {
+    flex: 0 0 calc((100% - 15px) / 4);
+    font-size: 14px;
+    min-height: 38px;
+    line-height: 21px;
+    padding: 5px 0;
+  }
+  .directory input {
+    height: 40px;
+  }
+  .rosterTitle {
+    margin-bottom: 8px;
+  }
+  .returnList {
+    display: inline-block;
+    color: var(--sea);
+    font-weight: 550;
+    text-decoration: none;
+    margin: 8px 0;
+  }
+  .content {
+    scroll-margin-top: 12px;
+  }
+  .source {
+    grid-template-columns: auto 1fr;
+    gap: 8px 14px;
+    padding: 12px;
+  }
+  .source .members {
+    grid-column: 1/-1;
+  }
+  .source .members a,
+  .grouphead a {
+    min-height: 39px;
+  }
+  .teamcards {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .member {
+    padding: 14px 16px;
+  }
+  .grouphead {
+    padding: 18px;
+  }
+  .grouphead h1 {
+    font-size: 22px;
+  }
+  .grouphead p {
+    font-size: 13px;
+  }
+  .grouphead .members {
+    gap: 6px;
+  }
+  .grouphead .members a {
+    padding: 7px 10px;
+  }
+  .teamnav {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .teamnav a {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .member h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 358px) {
+  .names button {
+    flex-basis: calc((100% - 10px) / 3);
+  }
+}
+@media print {
+  .directory,
+  .returnList,
+  .teamnav,
+  .jump {
+    display: none;
+  }
+  .member {
+    break-inside: avoid;
+  }
+}
+.names button.other small {
+  display: block;
+  color: #965019;
+  font-size: 11px;
+  line-height: 1.3;
+}
+.names button.other[aria-pressed='true'] small {
+  color: #fff;
+}
+.names button.other:not([aria-pressed='true']) {
+  background: #fff1dc;
+  color: #82450e;
+}
+.unit .names {
+  align-items: center;
+}
+@media (min-width: 781px) {
+  .content {
+    position: sticky;
+    top: 14px;
+  }
+  .unit .names {
+    grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  }
+}
+@media (max-width: 780px) {
+  #staff .content {
+    min-height: calc(100svh - 14px);
+  }
+}
